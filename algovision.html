@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AlgoVision</title>
+<link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body>
+
+<nav>
+  <div class="wrap navrow">
+    <div class="brand"><span class="brand-mark">AV</span> AlgoVision</div>
+    <div class="navlinks">
+      <a href="#home" data-go="home" class="active">Home</a>
+      <a href="#algorithms" data-go="algorithms">Algorithms</a>
+      <a href="#details" data-go="details">Learn</a>
+      <a href="#visualizer" data-go="visualizer">Visualizer</a>
+      <a href="#quiz" data-go="quiz">Quiz</a>
+      <a href="#about" data-go="about">About</a>
+    </div>
+    <div class="navactions">
+      <button class="iconbtn" id="themeToggle" title="Toggle theme">🌙</button>
+      <button class="iconbtn hamburger" id="hamburgerBtn">☰</button>
+    </div>
+  </div>
+  <div class="wrap mobilemenu" id="mobileMenu">
+    <a href="#home" data-go="home">Home</a>
+    <a href="#algorithms" data-go="algorithms">Algorithms</a>
+    <a href="#details" data-go="details">Learn</a>
+    <a href="#visualizer" data-go="visualizer">Visualizer</a>
+    <a href="#quiz" data-go="quiz">Quiz</a>
+    <a href="#about" data-go="about">About</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="home">
+    <div class="hero">
+      <h1>Visualize. Understand. Master Algorithms.</h1>
+      <p>AlgoVision turns sorting algorithms from lines of code into something you can actually watch happen — bar by bar, comparison by comparison — so the logic finally clicks.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" data-go="visualizer">Try the Visualizer</button>
+        <button class="btn btn-ghost" data-go="about">What is AlgoVision?</button>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feature"><h3>Live Execution</h3><p>Real algorithms run step-by-step, not scripted fakes.</p></div>
+      <div class="feature"><h3>Full Control</h3><p>Play, pause, step forward or back, and set the speed.</p></div>
+      <div class="feature"><h3>See the Logic</h3><p>Highlighted code and elements stay in step.</p></div>
+      <div class="feature"><h3>Beginner Friendly</h3><p>No setup — pick an algorithm and press play.</p></div>
+    </div>
+    <div class="progress-strip">
+      <div class="stat-card"><div class="num" id="statAlgos">0</div><div class="lbl">Algorithms explored</div></div>
+      <div class="stat-card"><div class="num" id="statQuiz">—</div><div class="lbl">Best quiz score</div></div>
+      <div class="stat-card"><div class="num" id="statLast">None yet</div><div class="lbl">Last visualized</div></div>
+    </div>
+  </section>
+
+  <section id="algorithms">
+    <div class="sectionhead">
+      <h2>Algorithms</h2>
+      <p>Search or filter by category and difficulty, then jump straight into the visualizer.</p>
+    </div>
+    <div class="catalog-tools">
+      <input type="text" id="algoSearch" class="search-input" placeholder="Search algorithms…">
+      <div class="chip-row" id="catChips"></div>
+      <div class="chip-row" id="diffChips"></div>
+    </div>
+    <div class="algo-grid" id="algoGrid"></div>
+  </section>
+
+  <section id="details">
+    <div class="sectionhead">
+      <h2>Learn</h2>
+      <p>Pick a topic from the menu — explanation, pseudocode, complexity, and a Try it Yourself link into the live visualizer.</p>
+    </div>
+    <div class="details-layout">
+      <aside class="details-sidebar" id="detailsSidebar"></aside>
+      <div class="details-content" id="detailsContent"></div>
+    </div>
+  </section>
+
+  <section id="visualizer">
+    <div class="sectionhead">
+      <h2>Algorithm Visualizer</h2>
+      <p>Choose an algorithm, use your own numbers, and follow the code line by line.</p>
+    </div>
+    <div class="viz-panel">
+      <div class="viz-controls">
+        <select id="algoSelect" aria-label="Algorithm"></select>
+        <div class="ctrl-group" id="sizeCtrlGroup">Size <input type="range" id="sizeSlider" min="5" max="40" value="14" aria-label="Array size"></div>
+        <div class="ctrl-group">Speed <input type="range" id="speedSlider" min="1" max="100" value="45" aria-label="Animation speed"></div>
+        <div class="target-row" id="targetRow">Target <input type="number" id="targetInput"></div>
+        <div class="target-row" id="graphCtrlGroup">Start node <select id="startNodeSelect"></select></div>
+        <button class="btn btn-ghost btn-sm" id="randomizeBtn">🎲 Randomize</button>
+      </div>
+      <form class="custom-row" id="customForm">
+        <input type="text" id="customInput" aria-label="Custom input" placeholder="Your numbers, e.g. 42, 7, 19, 3">
+        <button class="btn btn-ghost btn-sm" type="submit">Use my input</button>
+      </form>
+      <p class="input-msg" id="inputMsg" role="status"></p>
+      <div class="viz-split">
+        <div class="viz-main">
+          <div class="stage" id="stage"></div>
+          <svg id="graphStage" class="graph-stage" viewBox="0 0 640 330"></svg>
+          <div id="auxArea"></div>
+          <p class="explain" id="statusText" aria-live="polite"></p>
+          <div class="var-row" id="varRow"></div>
+          <div class="viz-status">
+            <span><span id="compLabel">Comparisons</span>: <b id="compCount">0</b></span>
+            <span><span id="swapLabel">Swaps</span>: <b id="swapCount">0</b></span>
+            <span>Step <b id="stepCount">0</b> / <b id="stepTotal">0</b></span>
+          </div>
+          <input type="range" id="scrubber" min="0" value="0" aria-label="Execution step">
+          <div class="viz-buttons">
+            <button class="btn btn-primary btn-sm" id="startBtn">▶ Play</button>
+            <button class="btn btn-ghost btn-sm" id="pauseBtn">⏸ Pause</button>
+            <button class="btn btn-ghost btn-sm" id="prevBtn">⏮ Previous</button>
+            <button class="btn btn-ghost btn-sm" id="stepBtn">⏭ Next</button>
+            <button class="btn btn-ghost btn-sm" id="resetBtn">⟲ Reset</button>
+          </div>
+        </div>
+        <div class="code-panel">
+          <div class="chip-row" id="langTabs"></div>
+          <ol class="code-lines" id="codeLines"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="sectionhead">
+      <h2>DSA Quiz</h2>
+      <p>10 quick questions to check what's sticking.</p>
+    </div>
+    <div class="quiz-panel" id="quizPanel"></div>
+  </section>
+
+  <section id="about">
+    <div class="sectionhead">
+      <h2>About AlgoVision</h2>
+      <p>AlgoVision is a visual learning platform designed to make Algorithms and Data Structures easier to understand through interactive animation and hands-on visualization.</p>
+    </div>
+    <div class="about-grid">
+      <div>
+        <h3 style="margin-top:0;font-size:1rem;">Mission</h3>
+        <p style="color:var(--sub);font-size:.92rem;">Replace static diagrams and dry pseudocode with algorithms you can actually watch run, so intuition builds before memorization does.</p>
+      </div>
+      <div>
+        <h3 style="margin-top:0;font-size:1rem;">Features</h3>
+        <ul>
+          <li>Animated sorting, searching and graph algorithms</li>
+          <li>Highlighted code in pseudocode, Java, Python and C++ for sorting and searching</li>
+          <li>Step-by-step execution with play, pause, and single-step control</li>
+          <li>Real-time comparison and swap counts as each algorithm runs</li>
+          <li>A searchable, filterable catalog of algorithms</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-top:0;font-size:1rem;">Benefits</h3>
+        <ul>
+          <li>See exactly why an algorithm behaves the way it does, not just what it outputs</li>
+          <li>Learn at your own pace — slow the animation down or step through by hand</li>
+          <li>Check understanding right away with the built-in quiz</li>
+          <li>No installs or accounts — it runs entirely in your browser</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-top:0;font-size:1rem;">Technology</h3>
+        <ul>
+          <li>HTML5, CSS3, and vanilla JavaScript (ES6+)</li>
+          <li>Real, correct sort and search implementations — every step shown is genuinely executing</li>
+          <li>No backend; theme and progress are saved locally in your browser</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 AlgoVision</span>
+  <span>Built for learning, not for exams.</span>
+</footer>
+
+<script src="js/code.js"></script>
+<script src="js/tracers.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
